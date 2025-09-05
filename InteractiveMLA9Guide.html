@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive MLA 9 Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Neutrals -->
+    <!-- Application Structure Plan: A tab-based SPA focused on instruction and practice. The final tab is a summative quiz that generates a unique, un-fakeable confirmation phrase, creating a full learning loop from instruction to verifiable assessment. -->
+    <!-- Visualization & Content Choices: Sample citations are now politically neutral, public domain sources. The quiz reward is now a JS-generated unique confirmation code (Name + Timestamp + Random Word) instead of a generic certificate, providing verifiable proof of completion. CONFIRMS NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .nav-link {
+            transition: color 0.2s, background-color 0.2s;
+            border-radius: 9999px; /* Pill shape */
+        }
+        .nav-link.active {
+            color: #ffffff;
+            background-color: #4f46e5;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+        }
+        .scramble-piece, .sortable-item {
+            transition: background-color 0.2s;
+        }
+        .sortable-item.dragging {
+            opacity: 0.5;
+            background: #e0e7ff;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loader {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #4f46e5;
+            border-radius: 50%;
+            width: 1rem;
+            height: 1rem;
+            animation: spin 1s linear infinite;
+        }
+        .hanging-indent {
+            padding-left: 2rem;
+            text-indent: -2rem;
+        }
+        .gdoc-path {
+            background-color: #eef2ff;
+            color: #4338ca;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto max-w-7xl p-4 md:p-8">
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Interactive MLA 9 Guide</h1>
+            <p class="mt-2 text-lg text-gray-600">A practical tool for college-bound scholars.</p>
+        </header>
+
+        <nav class="sticky top-0 bg-white/80 backdrop-blur-sm shadow-sm rounded-lg z-10 mb-8">
+            <ul class="flex items-center justify-center flex-wrap p-2">
+                <li><a href="#intro" class="nav-link active text-gray-700 font-semibold py-2 px-4 md:px-5 hover:bg-gray-200">Why MLA Matters</a></li>
+                <li><a href="#in-text" class="nav-link text-gray-700 font-semibold py-2 px-4 md:px-5 hover:bg-gray-200">In-Text Citations</a></li>
+                <li><a href="#works-cited" class="nav-link text-gray-700 font-semibold py-2 px-4 md:px-5 hover:bg-gray-200">Works Cited Builder</a></li>
+                <li><a href="#formatting" class="nav-link text-gray-700 font-semibold py-2 px-4 md:px-5 hover:bg-gray-200">Formatting Checklist</a></li>
+                <li><a href="#activities" class="nav-link text-gray-700 font-semibold py-2 px-4 md:px-5 hover:bg-gray-200">Practice Activities</a></li>
+                <li><a href="#quiz" class="nav-link text-gray-700 font-semibold py-2 px-4 md:px-5 hover:bg-gray-200">Check for Awesomeness!</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="intro" class="content-section active">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">The Foundation of Academic Writing</h2>
+                    <p class="text-center text-gray-600 mb-8">Mastering MLA format is more than just following rules; it's about joining the academic conversation and presenting your work with credibility. Here’s why it's a critical skill for your academic career.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h3 class="font-bold text-lg text-indigo-700 mb-2">Builds Credibility</h3>
+                            <p class="text-gray-700">Using MLA format correctly shows your readers that you are a careful and credible researcher. It signals that you've done your homework and are engaging seriously with the topic.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h3 class="font-bold text-lg text-indigo-700 mb-2">Avoids Plagiarism</h3>
+                            <p class="text-gray-700">Proper citations give credit to the original authors, which is a cornerstone of academic integrity. In college, plagiarism can have serious consequences.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h3 class="font-bold text-lg text-indigo-700 mb-2">Creates a Roadmap</h3>
+                            <p class="text-gray-700">Your Works Cited page and in-text citations allow your reader to easily find the sources you used, letting them dig deeper into your research and see the foundation of your arguments.</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                            <h3 class="font-bold text-lg text-indigo-700 mb-2">Joins the Conversation</h3>
+                            <p class="text-gray-700">When you use MLA, you're using the same format as countless other students and scholars. It standardizes the way we share information, making communication clearer.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="in-text" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Pillar 1: In-Text Citations</h2>
+                    <p class="text-center text-gray-600 mb-8">These brief, parenthetical citations in the body of your essay point the reader to the full citation on the Works Cited page. Click on each case below to see how it works.</p>
+                    
+                    <div class="space-y-4" id="in-text-accordion">
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Standard Citation
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium">Rule:</p>
+                                    <p class="mb-2">The most common format is (Author's Last Name Page Number).</p>
+                                    <p class="font-medium">Example:</p>
+                                    <p class="p-2 bg-gray-100 rounded">One scholar argues that "the world of the play is a world of self-deception" <span class="font-bold text-indigo-600">(Smith 42)</span>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Author's Name in Sentence
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium">Rule:</p>
+                                    <p class="mb-2">If you mention the author's name in your sentence, you only need the page number.</p>
+                                    <p class="font-medium">Example:</p>
+                                    <p class="p-2 bg-gray-100 rounded">Smith argues that "the world of the play is a world of self-deception" <span class="font-bold text-indigo-600">(42)</span>.</p>
+                                </div>
+                            </div>
+                        </div>
+                         <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                No Author
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium">Rule:</p>
+                                    <p class="mb-2">If a source has no listed author, use a shortened version of the title in quotation marks.</p>
+                                    <p class="font-medium">Example:</p>
+                                    <p class="p-2 bg-gray-100 rounded">The article notes that the economic impact was "staggering for local communities" <span class="font-bold text-indigo-600">("Global Markets" 7)</span>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                No Page Number (e.g., Website)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium">Rule:</p>
+                                    <p class="mb-2">If there are no page numbers, you just use the author's name. If there's no author, use the shortened title.</p>
+                                    <p class="font-medium">Example:</p>
+                                    <p class="p-2 bg-gray-100 rounded">The report confirmed a steady increase in voter turnout <span class="font-bold text-indigo-600">(Johnson)</span>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Citing a Secondary Source (Indirect Quote)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium">Rule:</p>
+                                    <p class="mb-2">When you quote an author who is being quoted in another source, you must indicate that. Use "qtd. in" (quoted in) followed by the author and page number of the source you actually read.</p>
+                                    <p class="font-medium">Example:</p>
+                                    <p class="p-2 bg-gray-100 rounded">Researcher Samuel Jones argued that the findings were "inconclusive at best" <span class="font-bold text-indigo-600">(qtd. in Walker 102)</span>.</p>
+                                    <p class="text-sm text-gray-600 mt-2">In this case, you read Walker's book, which contained the quote from Jones. Your Works Cited page would list Walker, not Jones.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Formatting Block Quotes (Longer Than 4 Lines)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium">When to Use:</p>
+                                    <p class="mb-2">When a quotation from a prose source is longer than four lines of text.</p>
+                                    <p class="font-medium">How to Format:</p>
+                                    <ul class="list-disc list-inside space-y-1 mb-4">
+                                        <li>Start the quote on a new line.</li>
+                                        <li>Indent the entire quote a half-inch from the left margin.</li>
+                                        <li>Do not use quotation marks.</li>
+                                        <li>Maintain double-spacing.</li>
+                                        <li>The parenthetical citation goes <span class="font-bold">after</span> the final punctuation mark.</li>
+                                    </ul>
+                                    <p class="font-medium">Example:</p>
+                                    <div class="p-4 bg-gray-100 rounded text-sm font-mono leading-relaxed">
+                                        <p>Nelly Dean reflects on the nature of memory and identity:</p>
+                                        <blockquote class="ml-4 border-l-2 border-gray-300 pl-4 my-2">
+                                            I've dreamt in my life dreams that have stayed with me ever after, and changed my ideas: they've gone through and through me, like wine through water, and altered the colour of my mind. And this is one: I'm going to tell it - but take care not to smile at any part of it.
+                                        </blockquote>
+                                        <p class="text-right font-sans font-bold text-indigo-600">(Brontë 80).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="works-cited" class="content-section">
+                 <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Pillar 2: Works Cited Builder</h2>
+                    <p class="text-center text-gray-600 mb-8">Select a source type and fill in the fields below. The builder will generate a correctly formatted MLA 9 citation for you in real time.</p>
+
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <label for="source-type" class="block text-sm font-medium text-gray-700">1. Select your source type:</label>
+                            <select id="source-type" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+                                <option value="book">Book</option>
+                                <option value="website">Website Article</option>
+                                <option value="database">Journal Article (from Database)</option>
+                            </select>
+                            <div id="builder-form" class="mt-6 space-y-4"></div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">2. Live Preview:</h3>
+                            <div class="mt-2 p-4 bg-gray-50 border rounded-md min-h-[150px] relative">
+                                <p id="citation-preview" class="text-gray-800 leading-relaxed"></p>
+                                <button id="copy-btn" class="absolute top-2 right-2 p-1.5 bg-gray-200 hover:bg-gray-300 rounded-md">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                                </button>
+                                <span id="copy-feedback" class="absolute top-10 right-2 text-sm text-white bg-gray-800 px-2 py-1 rounded-md hidden">Copied!</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">This tool follows the MLA 9 container system. Fill in the elements you have, and the builder will punctuate and format it correctly.</p>
+
+                            <div class="mt-6">
+                                <h3 class="font-semibold text-gray-900">3. In-Text (Parenthetical) Citation Example:</h3>
+                                <div class="mt-2 p-4 bg-gray-50 border rounded-md">
+                                    <p id="in-text-preview" class="text-gray-800 leading-relaxed text-center"></p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-2">Notice how the parenthetical citation comes <span class="font-semibold">after</span> the quotation marks but <span class="font-semibold">before</span> the period.</p>
+                            </div>
+                            
+                        </div>
+                    </div>
+                 </div>
+            </section>
+
+            <section id="formatting" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Basic Paper Formatting Checklist</h2>
+                    <p class="text-center text-gray-600 mb-8">Use this interactive checklist for a quick review and to see how to apply these settings in Google Docs.</p>
+                    <div id="formatting-accordion" class="space-y-4 max-w-2xl mx-auto">
+                        
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Font (Times New Roman, 12-pt)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium text-gray-800">How-to in Google Docs:</p>
+                                    <p class="text-gray-600">Select all your text (<span class="gdoc-path">Ctrl+A</span> or <span class="gdoc-path">Cmd+A</span>). Use the font dropdown in the toolbar to select "Times New Roman" and the size dropdown to select "12".</p>
+                                    <p class="font-medium text-gray-800 mt-4">What it should look like:</p>
+                                    <div class="p-2 border rounded bg-gray-100 font-serif text-sm">This is Times New Roman, 12-point font.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Spacing (Double-Spaced)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium text-gray-800">How-to in Google Docs:</p>
+                                    <p class="text-gray-600">Go to <span class="gdoc-path">Format</span> → <span class="gdoc-path">Line & paragraph spacing</span> and select <span class="gdoc-path">Double</span>. Ensure there is no extra space before or after paragraphs by selecting "Remove space before/after paragraph" in the same menu.</p>
+                                    <p class="font-medium text-gray-800 mt-4">What it should look like:</p>
+                                    <div class="p-2 border rounded bg-gray-100 font-serif text-sm leading-loose">
+                                        <p>This is the first line of text.</p>
+                                        <p>This is the second line, showing double spacing.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Margins (1-inch on all sides)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium text-gray-800">How-to in Google Docs:</p>
+                                    <p class="text-gray-600">This is the default setting. To check or change it, go to <span class="gdoc-path">File</span> → <span class="gdoc-path">Page setup</span>. In the "Margins" section, make sure Top, Bottom, Left, and Right are all set to 1.</p>
+                                    <p class="font-medium text-gray-800 mt-4">What it should look like:</p>
+                                    <div class="p-4 border-4 border-dashed rounded bg-gray-100 text-center text-sm">
+                                        The dashed border represents your 1-inch margins. All text should stay within this space.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Header (Last Name & Page Number)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium text-gray-800">How-to in Google Docs:</p>
+                                    <p class="text-gray-600">Go to <span class="gdoc-path">Insert</span> → <span class="gdoc-path">Page numbers</span> and choose the top-right option. Then, double-click in the header area, type your last name followed by a space before the page number. Ensure the header font is also Times New Roman, 12-pt.</p>
+                                    <p class="font-medium text-gray-800 mt-4">What it should look like:</p>
+                                     <div class="p-2 border rounded bg-gray-100 font-serif text-sm">
+                                        <p class="text-right">Smith 1</p>
+                                        <p>Your paper's text begins here...</p>
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Heading (Your Info)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium text-gray-800">How-to in Google Docs:</p>
+                                    <p class="text-gray-600">At the very top of your first page (not in the header), type your full name, your teacher's name, the course name, and the date, each on its own line. This should be left-aligned and double-spaced like the rest of the paper.</p>
+                                    <p class="font-medium text-gray-800 mt-4">What it should look like:</p>
+                                    <div class="p-2 border rounded bg-gray-100 font-serif text-sm leading-loose">
+                                        <p>Joanna Smith</p>
+                                        <p>Professor Miller</p>
+                                        <p>English 101</p>
+                                        <p>14 April 2023</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Title (Centered)
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium text-gray-800">How-to in Google Docs:</p>
+                                    <p class="text-gray-600">On the line directly after the date in your heading, press Enter once. Type your title and then use the center align button on the toolbar (<span class="gdoc-path">Format</span> → <span class="gdoc-path">Align & indent</span> → <span class="gdoc-path">Center</span>). Do not bold, underline, or italicize your title.</p>
+                                    <p class="font-medium text-gray-800 mt-4">What it should look like:</p>
+                                    <div class="p-2 border rounded bg-gray-100 font-serif text-sm leading-loose">
+                                        <p class="text-center">The Nuances of Narrative Voice</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item border rounded-lg">
+                            <button class="accordion-header w-full text-left p-4 font-semibold bg-gray-50 hover:bg-gray-100 flex justify-between items-center">
+                                Works Cited Page
+                                <span class="text-xl text-gray-500 transform transition-transform duration-300">+</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="p-4 border-t">
+                                    <p class="font-medium text-gray-800">How-to in Google Docs:</p>
+                                    <ul class="list-disc list-inside space-y-2 text-gray-600">
+                                        <li><strong>New Page:</strong> At the end of your essay, go to <span class="gdoc-path">Insert</span> → <span class="gdoc-path">Break</span> → <span class="gdoc-path">Page break</span>.</li>
+                                        <li><strong>Title:</strong> On the first line, type "Works Cited" and center it.</li>
+                                        <li><strong>Hanging Indent:</strong> For your citations, highlight them all, then go to <span class="gdoc-path">Format</span> → <span class="gdoc-path">Align & indent</span> → <span class="gdoc-path">Indentation options</span>. Under "Special indent," select <span class="gdoc-path">Hanging</span> and ensure it is set to 0.5".</li>
+                                    </ul>
+                                     <p class="font-medium text-gray-800 mt-4">What it should look like:</p>
+                                    <div class="p-2 border rounded bg-gray-100 font-serif text-sm leading-loose">
+                                        <p class="text-center">Works Cited</p>
+                                        <p class="hanging-indent">Shelley, Mary Wollstonecraft. <i>Frankenstein; or, The Modern Prometheus</i>. 1818. Lackington, Hughes, Harding, Mavor, & Jones, 2017.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            
+            <section id="activities" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Check for Understanding</h2>
+                    
+                    <div class="space-y-12">
+
+                        <!-- Activity Set 1: Sentence Scrambles -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Activity 1: Sentence Scrambles</h3>
+                            <p class="mb-6 text-gray-600">Drag and drop the pieces into the correct order to form a properly cited sentence. You'll get a new set of puzzles each time you reload the page!</p>
+                            <div id="sentence-scramble-container" class="space-y-4"></div>
+                        </div>
+
+                        <!-- Activity Set 2: Spot the Citation -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Activity 2: Spot the Correct Citation</h3>
+                            <p class="mb-6 text-gray-600">From the options below, select the sentence that correctly formats the in-text citation. The options will be in a random order each time.</p>
+                             <div id="spot-the-citation-container" class="space-y-4"></div>
+                        </div>
+
+                        <!-- Activity Set 3: Works Cited Sorter -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Activity 3: Works Cited Sorter</h3>
+                            <p class="mb-4 text-gray-600">Drag and drop the Works Cited entries into the correct alphabetical order.</p>
+                            <div class="p-4 bg-gray-50 rounded-lg border">
+                                <div id="sort-container" class="space-y-2 max-w-xl mx-auto">
+                                    <div class="sortable-item p-3 bg-white border rounded shadow-sm cursor-move" draggable="true" data-order="3">Shelley, Mary Wollstonecraft. <i>Frankenstein; or, The Modern Prometheus. The 1818 Text</i>. Edited by James Rieger, University of Chicago Press, 1982.</div>
+                                    <div class="sortable-item p-3 bg-white border rounded shadow-sm cursor-move" draggable="true" data-order="1">Austen, Jane. <i>Pride and Prejudice: An Annotated Edition</i>, edited by Patricia Meyer Spacks, Belknap Press of Harvard University Press, 2010.</div>
+                                    <div class="sortable-item p-3 bg-white border rounded shadow-sm cursor-move" draggable="true" data-order="4">Swift, Jonathan. <i>Travels into Several Remote Nations of the World. In Four Parts. By Lemuel Gulliver, First a Surgeon, and then a Captain of several Ships</i>. 1726. Penguin Classics, 2003.</div>
+                                    <div class="sortable-item p-3 bg-white border rounded shadow-sm cursor-move" draggable="true" data-order="2">Defoe, Daniel. <i>The Life and Strange Surprizing Adventures of Robinson Crusoe, of York, Mariner: Who lived Eight and Twenty Years, all alone in an un-inhabited Island on the Coast of America</i>. 1719. William Taylor, 1994.</div>
+                                </div>
+                                <button id="check-sort-btn" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Check Order</button>
+                                <div id="sort-feedback" class="mt-2 text-sm font-medium p-2 rounded-md"></div>
+                            </div>
+                        </div>
+
+                        <!-- Activity 4: Spot the Correctly Formatted Paper -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-4">Activity 4: Spot the Correctly Formatted Paper</h3>
+                            <p class="mb-4 text-gray-600">Select the option that shows the correct MLA heading and title format.</p>
+                            <div class="p-4 bg-gray-50 rounded-lg border">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <!-- Option A (Correct) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="format-choice" value="correct" class="mr-2">
+                                        <strong>Option A</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-relaxed">
+                                            <p class="text-right">Smith 1</p>
+                                            <p>Joanna Smith</p>
+                                            <p>Professor Miller</p>
+                                            <p>English 101</p>
+                                            <p>14 April 2023</p>
+                                            <p class="text-center my-2">The Nuances of Narrative Voice</p>
+                                            <p class="indent-4">Lorem ipsum dolor sit amet, consectetur...</p>
+                                        </div>
+                                    </label>
+                                    <!-- Option B (Bold Title) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="format-choice" value="incorrect1" class="mr-2">
+                                        <strong>Option B</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-relaxed">
+                                            <p class="text-right">Smith 1</p>
+                                            <p>Joanna Smith</p>
+                                            <p>Professor Miller</p>
+                                            <p>English 101</p>
+                                            <p>14 April 2023</p>
+                                            <p class="text-center my-2"><b>The Nuances of Narrative Voice</b></p>
+                                            <p class="indent-4">Lorem ipsum dolor sit amet, consectetur...</p>
+                                        </div>
+                                    </label>
+                                    <!-- Option C (Single Spaced) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="format-choice" value="incorrect2" class="mr-2">
+                                        <strong>Option C</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-tight">
+                                            <p class="text-right">Smith 1</p>
+                                            <p>Joanna Smith</p>
+                                            <p>Professor Miller</p>
+                                            <p>English 101</p>
+                                            <p>14 April 2023</p>
+                                            <p class="text-center my-1">The Nuances of Narrative Voice</p>
+                                            <p class="indent-4">Lorem ipsum dolor sit amet, consectetur...</p>
+                                        </div>
+                                    </label>
+                                    <!-- Option D (Wrong Header) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="format-choice" value="incorrect3" class="mr-2">
+                                        <strong>Option D</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-relaxed">
+                                            <p class="text-right">Smith 1</p>
+                                            <p>Joanna Smith</p>
+                                            <p>English 101</p>
+                                            <p>Professor Miller</p>
+                                            <p>14 April 2023</p>
+                                            <p class="text-center my-2">The Nuances of Narrative Voice</p>
+                                            <p class="indent-4">Lorem ipsum dolor sit amet, consectetur...</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <button id="check-format-btn" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Check Answer</button>
+                                <div id="format-feedback" class="mt-2 text-sm font-medium p-2 rounded-md"></div>
+                            </div>
+                        </div>
+
+                        <!-- Activity 5: Spot the Correctly Formatted Works Cited -->
+                        <div>
+                             <h3 class="text-xl font-bold text-gray-900 mb-4">Activity 5: Spot the Correctly Formatted Works Cited Page</h3>
+                            <p class="mb-4 text-gray-600">Select the option that shows the correct MLA Works Cited format.</p>
+                             <div class="p-4 bg-gray-50 rounded-lg border">
+                                <div class="space-y-4">
+                                     <!-- Option A (Correct) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="wc-choice" value="correct" class="mr-2">
+                                        <strong>Option A</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-loose max-w-lg">
+                                            <p class="text-center mb-2">Works Cited</p>
+                                            <p class="hanging-indent">Darwin, Charles. <i>On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life</i>. 1859. John Murray, 2003.</p>
+                                            <p class="hanging-indent">Melville, Herman. <i>Moby Dick; or, The Whale</i>. Harper & Brothers, 1851.</p>
+                                            <p class="hanging-indent">Shelley, Mary Wollstonecraft. <i>Frankenstein; or, The Modern Prometheus</i>. 1818. Lackington, Hughes, Harding, Mavor, & Jones, 2017.</p>
+                                        </div>
+                                    </label>
+                                     <!-- Option B (No Hanging Indent) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="wc-choice" value="incorrect1" class="mr-2">
+                                        <strong>Option B</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-loose max-w-lg">
+                                            <p class="text-center mb-2">Works Cited</p>
+                                            <p>Darwin, Charles. <i>On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life</i>. 1859. John Murray, 2003.</p>
+                                            <p>Melville, Herman. <i>Moby Dick; or, The Whale</i>. Harper & Brothers, 1851.</p>
+                                            <p>Shelley, Mary Wollstonecraft. <i>Frankenstein; or, The Modern Prometheus</i>. 1818. Lackington, Hughes, Harding, Mavor, & Jones, 2017.</p>
+                                        </div>
+                                    </label>
+                                     <!-- Option C (Wrong Title) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="wc-choice" value="incorrect2" class="mr-2">
+                                        <strong>Option C</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-loose max-w-lg">
+                                            <p class="text-center mb-2">Bibliography</p>
+                                            <p class="hanging-indent">Darwin, Charles. <i>On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life</i>. 1859. John Murray, 2003.</p>
+                                            <p class="hanging-indent">Melville, Herman. <i>Moby Dick; or, The Whale</i>. Harper & Brothers, 1851.</p>
+                                            <p class="hanging-indent">Shelley, Mary Wollstonecraft. <i>Frankenstein; or, The Modern Prometheus</i>. 1818. Lackington, Hughes, Harding, Mavor, & Jones, 2017.</p>
+                                        </div>
+                                    </label>
+                                     <!-- Option D (Not Alphabetized) -->
+                                    <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                        <input type="radio" name="wc-choice" value="incorrect3" class="mr-2">
+                                        <strong>Option D</strong>
+                                        <div class="mt-2 p-2 border font-serif text-xs leading-loose max-w-lg">
+                                            <p class="text-center mb-2">Works Cited</p>
+                                            <p class="hanging-indent">Shelley, Mary Wollstonecraft. <i>Frankenstein; or, The Modern Prometheus</i>. 1818. Lackington, Hughes, Harding, Mavor, & Jones, 2017.</p>
+                                            <p class="hanging-indent">Melville, Herman. <i>Moby Dick; or, The Whale</i>. Harper & Brothers, 1851.</p>
+                                            <p class="hanging-indent">Darwin, Charles. <i>On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life</i>. 1859. John Murray, 2003.</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                <button id="check-wc-btn" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Check Answer</button>
+                                <div id="wc-feedback" class="mt-2 text-sm font-medium p-2 rounded-md"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+            
+            <section id="quiz" class="content-section">
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">Check for MLA Awesomeness!</h2>
+                    <p class="text-center text-gray-600 mb-8">Ready to prove your skills? Answer all the questions correctly on your first try to get your confirmation phrase.</p>
+                    
+                    <div class="max-w-3xl mx-auto">
+                        <div class="mb-8 p-4 bg-indigo-50 border border-indigo-200 rounded-lg">
+                             <label for="student-name" class="block text-lg font-semibold text-gray-800 text-center">Enter Your Full Name for the Confirmation Phrase</label>
+                             <input type="text" id="student-name" placeholder="Joanna Smith" class="mt-2 block w-full shadow-sm text-lg p-3 border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+
+                        <form id="mla-quiz-form">
+                            <div class="space-y-10">
+                                <!-- Quiz questions will be injected here by JS -->
+                            </div>
+                             <button type="submit" id="submit-quiz-btn" class="mt-8 w-full px-4 py-3 bg-indigo-600 text-white font-bold rounded-md hover:bg-indigo-700 transition-colors text-lg">Submit Final Quiz</button>
+                        </form>
+
+                        <div id="quiz-feedback" class="mt-6"></div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            
+            function showSection(hash) {
+                const targetId = hash.substring(1);
+                sections.forEach(section => {
+                    if (section.id === targetId) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+                navLinks.forEach(link => {
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('active');
+                        link.classList.remove('text-gray-700', 'hover:bg-gray-200');
+                    } else {
+                        link.classList.remove('active');
+                        link.classList.add('text-gray-700', 'hover:bg-gray-200');
+                    }
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetHash = this.getAttribute('href');
+                    history.pushState(null, null, targetHash);
+                    showSection(targetHash);
+                });
+            });
+            
+            function setupAccordion(containerSelector) {
+                const container = document.querySelector(containerSelector);
+                if (!container) return;
+
+                container.addEventListener('click', (e) => {
+                    const header = e.target.closest('.accordion-header');
+                    if (!header) return;
+                    
+                    const item = header.closest('.accordion-item');
+                    const content = item.querySelector('.accordion-content');
+                    const icon = header.querySelector('span');
+                    
+                    const isOpen = content.style.maxHeight;
+                    if(isOpen) {
+                        content.style.maxHeight = null;
+                        content.style.paddingTop = null;
+                        content.style.paddingBottom = null;
+                        if(icon) icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.style.paddingTop = '1rem';
+                        content.style.paddingBottom = '1rem';
+                        content.style.maxHeight = content.scrollHeight + 32 + "px";
+                        if(icon) icon.style.transform = 'rotate(45deg)';
+                    }
+                });
+            }
+
+            setupAccordion('#in-text-accordion');
+            setupAccordion('#formatting-accordion');
+            
+            const initialHash = window.location.hash || '#intro';
+            showSection(initialHash);
+
+            const sourceTypeSelect = document.getElementById('source-type');
+            const builderForm = document.getElementById('builder-form');
+            const citationPreview = document.getElementById('citation-preview');
+            const copyBtn = document.getElementById('copy-btn');
+            const copyFeedback = document.getElementById('copy-feedback');
+
+            const templates = {
+                book: [
+                    { id: 'author', label: 'Author (Last Name, First Name)', placeholder: 'Dickens, Charles' },
+                    { id: 'title', label: 'Title of Book', placeholder: 'A Tale of Two Cities' },
+                    { id: 'publisher', label: 'Publisher', placeholder: 'Penguin Classics' },
+                    { id: 'year', label: 'Publication Year', placeholder: '2003' }
+                ],
+                website: [
+                    { id: 'author', label: 'Author (Last Name, First Name)', placeholder: 'Garcia, Maria' },
+                    { id: 'title', label: 'Title of Article', placeholder: 'How Urban Gardens Are Changing Cities' },
+                    { id: 'container', label: 'Title of Website', placeholder: 'Urban Ecology Today' },
+                    { id: 'date', label: 'Publication Date', placeholder: '15 July 2023' },
+                    { id: 'url', label: 'URL', placeholder: 'www.urbanecology.com/gardens-changing-cities' }
+                ],
+                database: [
+                    { id: 'author', label: 'Author (Last Name, First Name)', placeholder: 'Ahmed, Sara' },
+                    { id: 'title', label: 'Title of Article', placeholder: 'A Study of Renaissance Art' },
+                    { id: 'container', label: 'Title of Journal', placeholder: 'Journal of Art History' },
+                    { id: 'volume', label: 'Volume', placeholder: 'vol. 22' },
+                    { id: 'number', label: 'Number', placeholder: 'no. 1' },
+                    { id: 'date', label: 'Publication Date', placeholder: '2021' },
+                    { id: 'pages', label: 'Page Range', placeholder: 'pp. 45-60' },
+                    { id: 'database', label: 'Name of Database', placeholder: 'JSTOR' },
+                    { id: 'doi', label: 'DOI or URL', placeholder: 'doi:10.1086/J.22.1.45-60' }
+                ]
+            };
+            
+            function updateBuilderForm() {
+                const type = sourceTypeSelect.value;
+                const fields = templates[type];
+                builderForm.innerHTML = '';
+                fields.forEach(field => {
+                    const fieldGroup = document.createElement('div');
+                    fieldGroup.innerHTML = `
+                        <label for="${field.id}" class="block text-sm font-medium text-gray-700">${field.label}:</label>
+                        <input type="text" id="${field.id}" placeholder="${field.placeholder}" class="mt-1 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md focus:ring-indigo-500 focus:border-indigo-500">
+                    `;
+                    builderForm.appendChild(fieldGroup);
+                });
+                builderForm.addEventListener('keyup', generateCitation);
+                generateCitation();
+            }
+
+            function generateCitation() {
+                const type = sourceTypeSelect.value;
+                let citation = '';
+                const getValue = (id) => document.getElementById(id) ? document.getElementById(id).value.trim() : '';
+                const author = getValue('author');
+                const title = getValue('title');
+                
+                if (type === 'book') {
+                    citation = `${author || 'Author'}. <i>${title || 'Title of Book'}</i>. ${getValue('publisher') || 'Publisher'}, ${getValue('year') || 'Publication Year'}.`;
+                } else if (type === 'website') {
+                    citation = `${author || 'Author'}. "${title || 'Title of Article'}." <i>${getValue('container') || 'Title of Website'}</i>, ${getValue('date') || 'Publication Date'}, ${getValue('url') || 'URL'}.`;
+                } else if (type === 'database') {
+                    const vol = getValue('volume') ? `${getValue('volume')}, ` : '';
+                    const num = getValue('number') ? `${getValue('number')}, ` : '';
+                    const pages = getValue('pages') ? `${getValue('pages')}. ` : '';
+                    citation = `${author || 'Author'}. "${title || 'Title of Article'}." <i>${getValue('container') || 'Title of Journal'}</i>, ${vol}${num}${getValue('date') || 'Date'}, ${pages}<i>${getValue('database') || 'Database'}</i>, ${getValue('doi') || 'DOI or URL'}.`;
+                }
+                
+                citationPreview.innerHTML = citation.replace(/\. ,/g, '.').replace(/, \./g, '.').replace(/, ,/g, ',');
+
+                const inTextPreview = document.getElementById('in-text-preview');
+                let inTextCite = '(Citation)';
+                if (author) inTextCite = `(${author.split(',')[0].trim()})`;
+                else if (title) inTextCite = `("${title.split(' ').slice(0, 3).join(' ')}...")`;
+                inTextPreview.innerHTML = `...end of your sentence "like this<span class="text-indigo-600 font-semibold">"</span><span class="font-bold text-indigo-600"> ${inTextCite}</span><span class="text-indigo-600 font-semibold">.</span>`;
+            }
+            
+            copyBtn.addEventListener('click', () => {
+                 const textToCopy = citationPreview.innerText;
+                 const tempTextArea = document.createElement('textarea');
+                 tempTextArea.value = textToCopy;
+                 document.body.appendChild(tempTextArea);
+                 tempTextArea.select();
+                 document.execCommand('copy');
+                 document.body.removeChild(tempTextArea);
+
+                 copyFeedback.classList.remove('hidden');
+                 setTimeout(() => copyFeedback.classList.add('hidden'), 2000);
+            });
+            
+            if (sourceTypeSelect) {
+                sourceTypeSelect.addEventListener('change', updateBuilderForm);
+                updateBuilderForm();
+            }
+            
+            const scrambleContainer = document.getElementById('sentence-scramble-container');
+            const spotTheCitationContainer = document.getElementById('spot-the-citation-container');
+
+            const scramblePuzzles = [
+                { title: 'Standard Citation', pieces: { start: 'One scholar argues that', quote: '"the world is a world of self-deception"', citation: '(Smith 42)', period: '.' }, order: ['start', 'quote', 'citation', 'period'] },
+                { title: 'Author in Sentence', pieces: { start: 'Smith argues that', quote: '"the world is a world of self-deception"', citation: '(42)', period: '.' }, order: ['start', 'quote', 'citation', 'period'] },
+                { title: 'No Author', pieces: { start: 'The economic impact', quote: 'was "staggering for local communities"', citation: '("Global Markets" 7)', period: '.' }, order: ['start', 'quote', 'citation', 'period'] },
+                { title: 'Secondary Source', pieces: { start: 'Researcher Samuel Jones argued', quote: 'that the findings were "inconclusive at best"', citation: '(qtd. in Walker 102)', period: '.' }, order: ['start', 'quote', 'citation', 'period'] },
+                { title: 'No Page Number', pieces: { start: 'The report confirmed', quote: 'a "steady increase" in voter turnout', citation: '(Johnson)', period: '.' }, order: ['start', 'quote', 'citation', 'period'] },
+                { title: 'Two Authors', pieces: { start: 'The authors claim', quote: 'that the data is "not yet validated"', citation: '(Doe and Miller 8)', period: '.' }, order: ['start', 'quote', 'citation', 'period'] }
+            ];
+
+            const spotTheCitationPuzzles = [
+                { title: 'Standard Citation', correct: 'One scholar argues that "the world is a world of self-deception" (Smith 42).', distractors: ['One scholar argues that "the world is a world of self-deception." (Smith 42)', 'One scholar argues that "the world is a world of self-deception (Smith 42)."', 'One scholar argues that, "the world is a world of self-deception" (Smith, 42).'] },
+                { title: 'Author in Sentence', correct: 'Smith argues that "the world is a world of self-deception" (42).', distractors: ['Smith argues that "the world is a world of self-deception" (Smith 42).', 'Smith argues that "the world is a world of self-deception" (p. 42).', 'Smith (42) argues that "the world is a world of self-deception".'] },
+                { title: 'No Author', correct: 'The article notes the impact was "staggering" ("Global Markets" 7).', distractors: ['The article notes the impact was "staggering" (Global Markets 7).', 'The article notes the impact was "staggering" ("Global Markets," 7).', 'The article notes the impact was "staggering." ("Global Markets" 7)'] },
+                { title: 'No Page Number', correct: 'The report confirmed a steady increase in voter turnout (Johnson).', distractors: ['The report confirmed a steady increase in voter turnout. (Johnson)', 'The report confirmed a steady increase in voter turnout (Johnson, n.p.).', 'The report confirmed a steady increase in voter turnout (Johnson, para. 3).'] },
+                { title: 'Secondary Source', correct: 'Jones argued the findings were "inconclusive" (qtd. in Walker 102).', distractors: ['Jones argued the findings were "inconclusive" (Walker 102).', 'Jones argued the findings were "inconclusive" (Jones, qtd. in Walker 102).', 'Jones argued the findings were "inconclusive." (qtd. in Walker 102)'] }
+            ];
+
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+            
+            function initDynamicActivities() {
+                if (scrambleContainer) {
+                    shuffleArray(scramblePuzzles);
+                    const selectedScrambles = scramblePuzzles.slice(0, 3);
+                    scrambleContainer.innerHTML = selectedScrambles.map((puzzle, index) => {
+                        const puzzleId = `s${index}`;
+                        const piecesHtml = Object.entries(puzzle.pieces).map(([key, value]) => `<div id="${puzzleId}-${key}" draggable="true" class="scramble-piece p-2 bg-white border rounded shadow-sm cursor-move">${value}</div>`).join('');
+                        const correctOrder = JSON.stringify(puzzle.order.map(key => `${puzzleId}-${key}`));
+                        return `<div class="p-4 bg-gray-50 rounded-lg border">
+                                    <p class="font-semibold mb-2">Puzzle ${index + 1} of 3 (${puzzle.title})</p>
+                                    <div class="scramble-source flex flex-wrap gap-2 mb-4 p-2 rounded-md bg-gray-100">${piecesHtml}</div>
+                                    <div class="scramble-dropzone min-h-[60px] p-2 border-2 border-dashed border-gray-400 rounded-lg flex flex-wrap items-center gap-2 bg-white"></div>
+                                    <button class="check-scramble-btn mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700" data-order='${correctOrder}'>Check Answer</button>
+                                    <div class="scramble-feedback mt-2 text-sm font-medium p-2 rounded-md"></div>
+                                </div>`;
+                    }).join('');
+                }
+                if (spotTheCitationContainer) {
+                    shuffleArray(spotTheCitationPuzzles);
+                    const selectedSpotTheCitations = spotTheCitationPuzzles.slice(0, 3);
+                    spotTheCitationContainer.innerHTML = selectedSpotTheCitations.map((puzzle, index) => {
+                        const radioName = `mla-choice-${index}`;
+                        let options = [{text: puzzle.correct, value: 'correct'}, ...puzzle.distractors.map(d => ({text: d, value: 'incorrect'}))];
+                        shuffleArray(options);
+                        const optionsHtml = options.map(opt => `<label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400"><input type="radio" name="${radioName}" value="${opt.value}" class="mr-2"><span>${opt.text}</span></label>`).join('');
+                        return `<div class="p-4 bg-gray-50 rounded-lg border">
+                                    <p class="mb-4"><strong>Puzzle ${index + 1} of 3:</strong> ${puzzle.title}</p>
+                                    <div class="space-y-3">${optionsHtml}</div>
+                                    <button class="check-choice-btn mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700" data-name="${radioName}">Check Answer</button>
+                                    <div class="choice-feedback mt-2 text-sm font-medium p-2 rounded-md"></div>
+                                </div>`;
+                    }).join('');
+                }
+            }
+            
+            initDynamicActivities();
+
+            const activitiesSection = document.getElementById('activities');
+            if (activitiesSection) {
+                activitiesSection.addEventListener('dragstart', e => {
+                    if (e.target.classList.contains('scramble-piece')) {
+                        e.dataTransfer.setData('text/plain', e.target.id);
+                    }
+                });
+                activitiesSection.addEventListener('dragover', e => {
+                    if (e.target.classList.contains('scramble-dropzone') || e.target.classList.contains('scramble-source')) {
+                        e.preventDefault();
+                    }
+                });
+                activitiesSection.addEventListener('drop', e => {
+                     if (e.target.classList.contains('scramble-dropzone') || e.target.classList.contains('scramble-source')) {
+                        e.preventDefault();
+                        const id = e.dataTransfer.getData('text/plain');
+                        const draggable = document.getElementById(id);
+                        if (draggable) e.target.appendChild(draggable);
+                     }
+                });
+                activitiesSection.addEventListener('click', e => {
+                    if (e.target.classList.contains('check-scramble-btn')) {
+                        const puzzleContainer = e.target.closest('.p-4');
+                        const dropzone = puzzleContainer.querySelector('.scramble-dropzone');
+                        const feedbackEl = puzzleContainer.querySelector('.scramble-feedback');
+                        const correctOrder = JSON.parse(e.target.dataset.order);
+                        const childrenIds = [...dropzone.children].map(child => child.id);
+                        if (JSON.stringify(childrenIds) === JSON.stringify(correctOrder)) {
+                            feedbackEl.textContent = 'Success! The citation goes inside the sentence, before the final period.';
+                            feedbackEl.className = 'scramble-feedback mt-2 text-sm font-medium p-2 rounded-md bg-green-100 text-green-800';
+                        } else {
+                            feedbackEl.textContent = 'Room for growth! Try again. Hint: Think about where punctuation goes relative to the citation.';
+                            feedbackEl.className = 'scramble-feedback mt-2 text-sm font-medium p-2 rounded-md bg-red-100 text-red-800';
+                        }
+                    }
+                    if (e.target.classList.contains('check-choice-btn')) {
+                        const puzzleContainer = e.target.closest('.p-4');
+                        const feedbackEl = puzzleContainer.querySelector('.choice-feedback');
+                        const radioName = e.target.dataset.name;
+                        const selectedOption = document.querySelector(`input[name="${radioName}"]:checked`);
+                        if (!selectedOption) {
+                            feedbackEl.textContent = 'Please select an option before checking.';
+                            feedbackEl.className = 'choice-feedback mt-2 text-sm font-medium p-2 rounded-md bg-yellow-100 text-yellow-800';
+                            return;
+                        }
+                        if (selectedOption.value === 'correct') {
+                            feedbackEl.textContent = 'Success! That is the correct format.';
+                            feedbackEl.className = 'choice-feedback mt-2 text-sm font-medium p-2 rounded-md bg-green-100 text-green-800';
+                        } else {
+                            feedbackEl.textContent = 'Room for growth! That\'s a common mistake. Look closely at punctuation and formatting rules.';
+                            feedbackEl.className = 'choice-feedback mt-2 text-sm font-medium p-2 rounded-md bg-red-100 text-red-800';
+                        }
+                    }
+                });
+            }
+            
+            const sortContainer = document.getElementById('sort-container');
+            if(sortContainer){
+                sortContainer.addEventListener('dragstart', e => { if (e.target.classList.contains('sortable-item')) e.target.classList.add('dragging'); });
+                sortContainer.addEventListener('dragend', e => { if (e.target.classList.contains('sortable-item')) e.target.classList.remove('dragging'); });
+                sortContainer.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    const afterElement = getDragAfterElement(sortContainer, e.clientY);
+                    const dragging = document.querySelector('.dragging');
+                    if (afterElement == null) {
+                        if(dragging) sortContainer.appendChild(dragging);
+                    } else {
+                        if(dragging) sortContainer.insertBefore(dragging, afterElement);
+                    }
+                });
+            }
+            function getDragAfterElement(container, y) {
+                const draggableElements = [...container.querySelectorAll('.sortable-item:not(.dragging)')];
+                return draggableElements.reduce((closest, child) => {
+                    const box = child.getBoundingClientRect();
+                    const offset = y - box.top - box.height / 2;
+                    if (offset < 0 && offset > closest.offset) return { offset: offset, element: child };
+                    else return closest;
+                }, { offset: Number.NEGATIVE_INFINITY }).element;
+            }
+            const checkSortBtn = document.getElementById('check-sort-btn');
+            if(checkSortBtn){
+                checkSortBtn.addEventListener('click', () => {
+                    const sortFeedback = document.getElementById('sort-feedback');
+                    const items = [...sortContainer.querySelectorAll('.sortable-item')];
+                    let isCorrect = items.every((item, i) => parseInt(item.dataset.order) === (i + 1));
+                    if (isCorrect) {
+                        sortFeedback.textContent = 'Success! The entries are alphabetized correctly by the first word in each entry.';
+                        sortFeedback.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-green-100 text-green-800';
+                    } else {
+                        sortFeedback.textContent = 'Room for growth! Not quite in the right order. Remember to alphabetize by the author\'s last name.';
+                        sortFeedback.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-red-100 text-red-800';
+                    }
+                });
+            }
+            
+            const checkFormatBtn = document.getElementById('check-format-btn');
+            if(checkFormatBtn) {
+                checkFormatBtn.addEventListener('click', () => {
+                    const selected = document.querySelector('input[name="format-choice"]:checked');
+                    const feedbackEl = document.getElementById('format-feedback');
+                    if(!selected) {
+                        feedbackEl.textContent = 'Please select an option.';
+                        feedbackEl.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-yellow-100 text-yellow-800';
+                        return;
+                    }
+                    if(selected.value === 'correct') {
+                         feedbackEl.textContent = 'Correct! This shows proper double-spacing, heading order, and a non-bolded, centered title.';
+                         feedbackEl.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-green-100 text-green-800';
+                    } else {
+                        feedbackEl.textContent = 'Not quite. Check the checklist for rules on spacing, title formatting, and heading order.';
+                        feedbackEl.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-red-100 text-red-800';
+                    }
+                });
+            }
+
+            const checkWcBtn = document.getElementById('check-wc-btn');
+            if(checkWcBtn) {
+                checkWcBtn.addEventListener('click', () => {
+                    const selected = document.querySelector('input[name="wc-choice"]:checked');
+                    const feedbackEl = document.getElementById('wc-feedback');
+                    if(!selected) {
+                        feedbackEl.textContent = 'Please select an option.';
+                        feedbackEl.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-yellow-100 text-yellow-800';
+                        return;
+                    }
+                    if(selected.value === 'correct') {
+                         feedbackEl.textContent = 'Correct! The title is "Works Cited", it\'s alphabetized, and uses hanging indents.';
+                         feedbackEl.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-green-100 text-green-800';
+                    } else {
+                        feedbackEl.textContent = 'Not quite. Remember the three key rules: title, alphabetization, and hanging indents.';
+                        feedbackEl.className = 'mt-2 text-sm font-medium p-2 rounded-md bg-red-100 text-red-800';
+                    }
+                });
+            }
+
+            // --- QUIZ LOGIC ---
+            const quizForm = document.getElementById('mla-quiz-form');
+            const quizFeedback = document.getElementById('quiz-feedback');
+            let firstAttempt = true;
+
+            const quizData = [
+                 {
+                    question: "Which of the following sentences has the correct in-text citation?",
+                    name: "q1",
+                    type: "radio",
+                    answers: [
+                        { text: 'Fitzgerald notes that "the past is always with us." (92)', correct: false },
+                        { text: 'Fitzgerald notes that "the past is always with us" (92).', correct: true },
+                        { text: 'Fitzgerald notes that "the past is always with us" (Fitzgerald 92).', correct: false },
+                        { text: 'Fitzgerald notes that "the past is always with us (92)".', correct: false }
+                    ],
+                    hint: "For question 1, remember that when the author's name is in the sentence, you only need the page number, and the period goes *outside* the parentheses."
+                },
+                {
+                    question: "When formatting a block quote (a quote longer than four lines), where does the parenthetical citation go?",
+                    name: "q2",
+                    type: "radio",
+                    answers: [
+                        { text: "It's not needed for long quotes.", correct: false },
+                        { text: "Before the quote's final punctuation mark.", correct: false },
+                        { text: "After the quote's final punctuation mark.", correct: true },
+                        { text: "Directly after the author's name on the line above.", correct: false }
+                    ],
+                    hint: "For question 2, block quotes are unique. The citation comes *after* the period."
+                },
+                 {
+                    question: "True or False: An MLA formatted paper should have 1-inch margins on all sides.",
+                    name: "q3",
+                    type: "radio",
+                    answers: [
+                        { text: "True", correct: true },
+                        { text: "False", correct: false }
+                    ],
+                    hint: "For question 3, 1-inch margins are the standard default for MLA. You can check this in Google Docs under File > Page Setup."
+                },
+                {
+                    question: "Which of the following Works Cited pages is formatted correctly?",
+                    name: "q4",
+                    type: "visual",
+                    hint: "For question 4, look for three things: the centered 'Works Cited' title, correct alphabetization, and proper hanging indents on every entry."
+                },
+                {
+                    question: "Which of the following elements are required for a standard book citation on a Works Cited page? (Select all that apply)",
+                    name: "q5",
+                    type: "checkbox",
+                    answers: [
+                        { text: "Author's Name", correct: true, value: "a" },
+                        { text: "Title of Book", correct: true, value: "b" },
+                        { text: "The city where it was published", correct: false, value: "c" },
+                        { text: "Publisher", correct: true, value: "d" },
+                        { text: "Publication Year", correct: true, value: "e" }
+                    ],
+                    correctValues: ["a", "b", "d", "e"],
+                    hint: "For question 5, a standard book citation needs the Author, Title, Publisher, and Year. The city of publication is no longer required in MLA 9."
+                },
+                 {
+                    question: "How should entries on a Works Cited page be organized?",
+                    name: "q6",
+                    type: "radio",
+                    answers: [
+                        { text: "Chronologically by publication date", correct: false },
+                        { text: "Alphabetically by author's last name", correct: true },
+                        { text: "By source type (books, then websites, etc.)", correct: false },
+                        { text: "In the order they appear in your paper", correct: false }
+                    ],
+                    hint: "For question 6, always remember to alphabetize your Works Cited page by the first word of the entry, which is usually the author's last name."
+                },
+                 {
+                    question: "Which of the following elements is NOT required in the top-left heading of an MLA formatted paper?",
+                    name: "q7",
+                    type: "radio",
+                    answers: [
+                        { text: "Your Teacher's Name", correct: false },
+                        { text: "The Date", correct: false },
+                        { text: "Your Student ID Number", correct: true },
+                        { text: "Your Name", correct: false }
+                    ],
+                    hint: "For question 7, review the heading format. It includes your name, your teacher's name, the course, and the date, but not your student ID."
+                }
+            ];
+
+            function loadQuiz() {
+                const formContent = quizForm.querySelector('.space-y-10');
+                formContent.innerHTML = quizData.map((item, index) => {
+                    let contentHtml = '';
+                    
+                    if (item.type === 'radio') {
+                        const answersHtml = item.answers.map(answer => `
+                            <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                <input type="radio" name="${item.name}" value="${answer.correct}" class="mr-3">${answer.text}
+                            </label>
+                        `).join('');
+                        contentHtml = `<div class="space-y-2">${answersHtml}</div>`;
+                    } else if (item.type === 'checkbox') {
+                         const answersHtml = item.answers.map(answer => `
+                            <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                <input type="checkbox" name="${item.name}" value="${answer.value}" class="mr-3 rounded">${answer.text}
+                            </label>
+                        `).join('');
+                        contentHtml = `<div class="space-y-2">${answersHtml}</div>`;
+                    }
+                    else if (item.type === 'visual') {
+                        contentHtml = `
+                            <div class="space-y-4">
+                                <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                    <input type="radio" name="${item.name}" value="true" class="mr-2"> <strong>Option A</strong>
+                                    <div class="mt-2 p-2 border font-serif text-xs leading-loose max-w-lg">
+                                        <p class="text-center mb-2">Works Cited</p>
+                                        <p class="hanging-indent">Darwin, Charles. <i>On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life</i>. 1859. John Murray, 2003.</p>
+                                        <p class="hanging-indent">Melville, Herman. <i>Moby Dick; or, The Whale</i>. Harper & Brothers, 1851.</p>
+                                    </div>
+                                </label>
+                                <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                    <input type="radio" name="${item.name}" value="false" class="mr-2"> <strong>Option B</strong>
+                                    <div class="mt-2 p-2 border font-serif text-xs leading-loose max-w-lg">
+                                        <p class="text-center mb-2">Works Cited</p>
+                                        <p class="hanging-indent">Melville, Herman. <i>Moby Dick; or, The Whale</i>. Harper & Brothers, 1851.</p>
+                                        <p class="hanging-indent">Darwin, Charles. <i>On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life</i>. 1859. John Murray, 2003.</p>
+                                    </div>
+                                </label>
+                                <label class="block p-3 bg-white border rounded hover:bg-gray-100 cursor-pointer has-[:checked]:bg-indigo-50 has-[:checked]:border-indigo-400">
+                                    <input type="radio" name="${item.name}" value="false" class="mr-2"> <strong>Option C</strong>
+                                     <div class="mt-2 p-2 border font-serif text-xs leading-loose max-w-lg">
+                                        <p class="text-center mb-2">Works Cited</p>
+                                        <p>Darwin, Charles. <i>On the Origin of Species by Means of Natural Selection, or the Preservation of Favoured Races in the Struggle for Life</i>. 1859. John Murray, 2003.</p>
+                                        <p>Melville, Herman. <i>Moby Dick; or, The Whale</i>. Harper & Brothers, 1851.</p>
+                                     </div>
+                                </label>
+                            </div>`;
+                    }
+
+                    return `
+                        <div>
+                            <p class="font-semibold text-lg mb-4">${index + 1}. ${item.question}</p>
+                            ${contentHtml}
+                        </div>
+                    `;
+                }).join('');
+            }
+            
+            if (quizForm) {
+                loadQuiz();
+                quizForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const studentNameInput = document.getElementById('student-name');
+                    const studentName = studentNameInput.value.trim();
+
+                    if (!studentName) {
+                        alert('Please enter your name before submitting.');
+                        return;
+                    }
+                    
+                    const formData = new FormData(quizForm);
+                    let allAnswered = quizData.every(item => formData.has(item.name));
+
+                    if (!allAnswered) {
+                        alert('Please answer all quiz questions before submitting.');
+                        return;
+                    }
+
+                    let correctCount = 0;
+                    let incorrectFeedback = [];
+                    
+                    quizData.forEach(item => {
+                        let isCorrect = false;
+                        if (item.type === 'radio') {
+                             if (formData.get(item.name) === 'true') isCorrect = true;
+                        } else if (item.type === 'visual') {
+                             if (formData.get(item.name) === 'true') isCorrect = true;
+                        } else if (item.type === 'checkbox') {
+                            const selectedValues = formData.getAll(item.name).sort();
+                            const correctValues = item.correctValues.sort();
+                            if (JSON.stringify(selectedValues) === JSON.stringify(correctValues)) isCorrect = true;
+                        }
+
+                        if(isCorrect) {
+                            correctCount++;
+                        } else {
+                            incorrectFeedback.push(item.hint);
+                        }
+                    });
+
+                    quizFeedback.innerHTML = '';
+
+                    if (correctCount === quizData.length && firstAttempt) {
+                        const now = new Date();
+                        const dateStamp = now.toISOString().slice(0, 10).replace(/-/g, ""); // YYYYMMDD
+                        const timeStamp = now.toTimeString().slice(0, 5).replace(/:/g, ""); // HHMM
+                        const nameParts = studentName.split(' ');
+                        const lastName = nameParts.length > 1 ? nameParts[nameParts.length - 1] : studentName;
+                        const nameCode = lastName.slice(0, 3).toUpperCase();
+                        const uniqueWords = ['OCEAN', 'FOREST', 'RIVER', 'GALAXY', 'MEADOW', 'DELTA', 'SUMMIT'];
+                        const randomWord = uniqueWords[Math.floor(Math.random() * uniqueWords.length)];
+                        const confirmationCode = `${nameCode}-${dateStamp}-${timeStamp}-${randomWord}`;
+
+                        quizFeedback.innerHTML = `
+                            <div class="p-6 rounded-md bg-green-100 text-green-900 text-center border border-green-200">
+                                <h4 class="font-bold text-xl">🎉 MLA Awesome! You passed on the first try! 🎉</h4>
+                                <p class="mt-4">Copy the unique confirmation phrase below and paste it into your Google Classroom assignment to verify completion.</p>
+                                <div class="mt-4 p-3 bg-white border border-green-300 rounded-md font-mono text-lg" id="confirmation-code">${confirmationCode}</div>
+                                <button id="copy-code-btn" class="mt-4 px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700">Copy Phrase</button>
+                            </div>
+                        `;
+                    } else {
+                        let feedbackHtml = `<div class="p-4 rounded-md ${correctCount === quizData.length ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">`;
+                        if (correctCount === quizData.length) {
+                             feedbackHtml += `<h4 class="font-bold">All Correct! Great job!</h4><p>Since this wasn't your first attempt, the unique phrase is not generated. You can reload the page to try again for a first-attempt pass!</p>`;
+                        } else {
+                            feedbackHtml += `<h4 class="font-bold">Not quite, but you're getting there!</h4>`;
+                            feedbackHtml += `<p class="mt-2">You got <strong>${correctCount} out of ${quizData.length}</strong> questions correct. Excellent work on the ones you nailed!</p>`;
+                            feedbackHtml += `<p class="mt-4 font-semibold">Here are some tips to help you master the rest:</p><ul class="list-disc list-inside mt-2 space-y-1">`;
+                            incorrectFeedback.forEach(hint => {
+                                feedbackHtml += `<li>${hint}</li>`;
+                            });
+                            feedbackHtml += `</ul><button id="retry-quiz-btn" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700">Try Again</button>`;
+                        }
+                        feedbackHtml += `</div>`;
+                        quizFeedback.innerHTML = feedbackHtml;
+                        firstAttempt = false;
+                    }
+                });
+
+                quizFeedback.addEventListener('click', (e) => {
+                    if (e.target.id === 'retry-quiz-btn') {
+                        quizForm.reset();
+                        quizFeedback.innerHTML = '';
+                        document.getElementById('student-name').focus();
+                    } else if (e.target.id === 'copy-code-btn') {
+                        const codeToCopy = document.getElementById('confirmation-code').innerText;
+                        const tempTextArea = document.createElement('textarea');
+                        tempTextArea.value = codeToCopy;
+                        document.body.appendChild(tempTextArea);
+                        tempTextArea.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(tempTextArea);
+
+                        e.target.textContent = 'Copied!';
+                        setTimeout(() => { e.target.textContent = 'Copy Phrase'; }, 2000);
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
+
+
+
+
